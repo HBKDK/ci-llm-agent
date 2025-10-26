@@ -78,7 +78,7 @@ KB에 저장 → 다음 분석부터 활용
 # - JWT secret (64자+)
 # - 로컬 LLM 서버 URL
 # - base-url: http://<node-ip>:30800
-# - n8n-webhook-url: http://<local-pc-ip>:5678/webhook/llm-analyze
+# - llm-webhook-url: http://<local-pc-ip>:5678/webhook/llm-analyze
 ```
 
 ### 2. 배포
@@ -128,7 +128,7 @@ python local_llm_server.py
 ### 2. K8s 설정 업데이트
 ```yaml
 # k8s/secrets.yaml
-n8n-webhook-url: "http://YOUR_LOCAL_PC_IP:5678/webhook/llm-analyze"
+llm-webhook-url: "http://YOUR_LOCAL_PC_IP:5678/webhook/llm-analyze"
 ```
 
 ### 3. 테스트
@@ -155,7 +155,6 @@ python -m pytest tests/test_workflow.py -v
 ## 📖 문서
 
 - **LOCAL_LLM_SERVER.md** - 로컬 LLM 서버 설정 가이드
-- **deprecated/README.md** - 이전 n8n 워크플로우 파일들 (참고용)
 - **k8s/README.md** - K8s 배포 가이드
 - **tests/README.md** - 테스트 가이드
 
@@ -191,10 +190,6 @@ ci_agent/
 │   ├── services/            # LLM 클라이언트
 │   ├── search/              # 웹 검색 (미사용)
 │   └── utils/               # 유틸리티
-├── docs/                    # 문서
-├── deprecated/              # 사용하지 않는 n8n 파일들
-│   ├── n8n-workflows/
-│   └── README.md
 ├── local_llm_server.py      # 로컬 LLM 서버
 ├── local_llm_server_config.yaml  # 서버 설정
 └── LOCAL_LLM_SERVER.md      # 서버 가이드

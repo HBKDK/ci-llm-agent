@@ -77,11 +77,11 @@ async def analyze_ci_error(
     db: Session = Depends(get_db)
 ):
     """
-    CI 오류 분석 (KB 우선, 필요시 n8n LLM 호출)
+    CI 오류 분석 (KB 우선, 필요시 로컬 LLM 서버 호출)
     
     CI 시스템에서 호출:
     1. 증상 추출 및 KB 검색
-    2. KB 신뢰도 < 0.8이면 n8n LLM 분석 호출
+    2. KB 신뢰도 < 0.8이면 로컬 LLM 서버 분석 호출
     3. 분석 결과 반환 (approval_token 포함)
     """
     # 1. 증상 추출

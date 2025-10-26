@@ -106,18 +106,18 @@ spec:
               key: base-url
         - name: SEARCH_ENGINE
           value: "auto"
-        # n8n Integration
-        - name: N8N_WEBHOOK_URL
+        # LLM Webhook Integration (로컬 LLM 서버)
+        - name: LLM_WEBHOOK_URL
           valueFrom:
             configMapKeyRef:
               name: app-config
-              key: n8n-webhook-url
+              key: llm-webhook-url
               optional: true
-        - name: N8N_TIMEOUT_SECONDS
+        - name: LLM_TIMEOUT_SECONDS
           valueFrom:
             configMapKeyRef:
               name: app-config
-              key: n8n-timeout-seconds
+              key: llm-timeout-seconds
               optional: true
         volumeMounts:
         - name: kb-storage

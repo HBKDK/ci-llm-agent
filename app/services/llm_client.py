@@ -1,7 +1,10 @@
 """
 LLM Integration Client
 
-K8s App에서 로컬 LLM 서버를 호출하여 LLM 분석을 수행하는 클라이언트
+K8s Pod에서 로컬 LLM 서버(local_llm_server.py)를 호출하여 LLM 분석을 수행하는 클라이언트
+
+아키텍처:
+  Pod (K8s) → Local PC Server → LLM Server
 """
 import os
 import httpx
@@ -10,11 +13,11 @@ from fastapi import HTTPException
 
 
 class LLMClient:
-    """LLM webhook 클라이언트"""
+    """로컬 LLM 서버 webhook 클라이언트"""
     
     def __init__(self):
-        self.webhook_url = os.getenv("LLM_WEBHOOK_URL") or os.getenv("N8N_WEBHOOK_URL")
-        self.timeout = int(os.getenv("LLM_TIMEOUT_SECONDS", os.getenv("N8N_TIMEOUT_SECONDS", "30")))
+        self.webhook_url = os.getenv("LLM_WEBHOOK_URL")
+        self.timeout = int(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
         
         if not self.webhook_url:
             print("⚠️ LLM_WEBHOOK_URL이 설정되지 않음. LLM 분석 비활성화")
